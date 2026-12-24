@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     database_url: str = ""
     groq_api_key: str = ""
-    groq_model: str = "llama-3.1-8b-instant"
+    groq_model: str = "openai/gpt-oss-120b"
     youtube_api_key: str = ""
     youtube_channel_handle: str = "@sundaskhalid"
     ml_allow_max_score: float = 0.35
