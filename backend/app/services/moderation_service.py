@@ -3,6 +3,7 @@ from typing import Any
 
 from app.core.config import settings
 from app.services.ml_classifier import predict_toxicity
+from app.services.moderation_graph import run_llm_moderation
 from app.services.rules_engine import check_spam
 
 LLMCallable = Callable[[str, dict[str, Any]], dict[str, Any]]
@@ -51,29 +52,21 @@ def moderate_comment(
         }
 
     # 3. Ambiguous -> LLM Fallback
-    if llm_fallback is not None:
-        try:
-            llm_result = llm_fallback(text, ml_result)
-            return {
-                "moderation_status": llm_result.get("moderation_status", "review"),
-                "detection_source": "llm",
-                "labels": llm_result.get("labels", labels),
-                "scores": scores,
-                "explanation": llm_result.get("explanation", "Analyzed by LLM fallback."),
-            }
-        except Exception as exc:
-            return {
-                "moderation_status": "review",
-                "detection_source": "llm",
-                "labels": labels,
-                "scores": scores,
-                "explanation": f"LLM fallback failed ({exc}); routed for human review.",
-            }
-
-    return {
-        "moderation_status": "review",
-        "detection_source": "ml",
-        "labels": labels,
-        "scores": scores,
-        "explanation": "Ambiguous comment routed for human review.",
-    }
+    fallback_fn = llm_fallback or run_llm_moderation
+    try:
+        llm_result = fallback_fn(text, ml_result)
+        return {
+            "moderation_status": llm_result.get("moderation_status", "review"),
+            "detection_source": "llm",
+            "labels": llm_result.get("labels", labels),
+            "scores": scores,
+            "explanation": llm_result.get("explanation", "Analyzed by LLM fallback."),
+        }
+    except Exception as exc:
+        return {
+            "moderation_status": "review",
+            "detection_source": "llm",
+            "labels": labels,
+            "scores": scores,
+            "explanation": f"LLM fallback failed ({exc}); routed for human review.",
+        }

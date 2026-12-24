@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     app_env: str = "development"
     cors_origins: str = "http://localhost:5173"
     database_url: str = ""
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.1-8b-instant"
     ml_allow_max_score: float = 0.35
     ml_review_min_score: float = 0.80
 
