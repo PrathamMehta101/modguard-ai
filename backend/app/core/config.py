@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     database_url: str = ""
     groq_api_key: str = ""
     groq_model: str = "llama-3.1-8b-instant"
+    youtube_api_key: str = ""
+    youtube_channel_handle: str = "@sundaskhalid"
     ml_allow_max_score: float = 0.35
     ml_review_min_score: float = 0.80
 
