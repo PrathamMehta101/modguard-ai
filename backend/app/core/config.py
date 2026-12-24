@@ -1,4 +1,7 @@
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT_ENV = Path(__file__).resolve().parents[3] / ".env"
 
 
 class Settings(BaseSettings):
@@ -7,9 +10,10 @@ class Settings(BaseSettings):
     app_name: str = "ModGuard AI"
     app_env: str = "development"
     cors_origins: str = "http://localhost:5173"
+    database_url: str = ""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(".env", str(ROOT_ENV)),
         env_file_encoding="utf-8",
         extra="ignore",
     )
