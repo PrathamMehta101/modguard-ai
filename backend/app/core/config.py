@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     app_env: str = "development"
     cors_origins: str = "http://localhost:5173"
     database_url: str = ""
+    ml_allow_max_score: float = 0.35
+    ml_review_min_score: float = 0.80
 
     model_config = SettingsConfigDict(
         env_file=(".env", str(ROOT_ENV)),
